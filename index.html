@@ -647,6 +647,35 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
  .picker-option:last-child:nth-child(odd){min-height:82px}
 }
 
+
+.quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin:-7px 0 16px}
+.quicklinks button{border:1px solid var(--line);background:#172737;color:#c8d7e4;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700}
+.quicklinks button.active{background:#1b3933;border-color:#356357;color:#a9f0d0}
+.home-focus{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;margin:0 0 14px;border:1px solid #315448;background:linear-gradient(110deg,#142e2c,#172635);border-radius:13px}
+.home-focus b{display:block;font-size:12px}.home-focus small{color:var(--muted);font-size:10px}
+@media(max-width:850px){.quicklinks{margin:0 0 13px}.quicklinks button{padding:8px 10px}}
+
+/* Real progress dashboard — replaces generic XP level indicators on Home */
+.home-progress-summary{align-self:center;min-width:210px;padding:15px 17px;border:1px solid #36554f;border-radius:15px;background:linear-gradient(145deg,#1a3338,#142430);color:#a7e8ca;font-size:11px;font-weight:900;letter-spacing:1.2px}
+.home-progress-summary span{display:block;margin-top:5px;color:#91a5b0;font-size:8px;letter-spacing:1px}
+.real-progress{margin:4px 0 18px}
+.real-progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
+.real-progress-heading h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 0}
+.real-progress-period{font-size:8px;letter-spacing:.8px;color:#8299a8;text-align:right}
+.real-progress-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.real-progress-card{min-width:0;padding:14px 15px;border:1px solid #2b4050;border-radius:14px;background:linear-gradient(145deg,#162635,#101c28)}
+.real-progress-label{display:flex;align-items:center;gap:7px;color:#91a6b4;font-size:9px;font-weight:900;letter-spacing:1.1px}
+.real-progress-label span{font-size:15px}
+.real-progress-card>strong{display:block;margin:9px 0 3px;color:#f0f5f7;font-size:clamp(19px,2vw,25px);line-height:1.2;letter-spacing:-.6px;overflow-wrap:anywhere}
+.real-progress-detail{min-height:29px;color:#9aabb8;font-size:10px;line-height:1.45}
+.real-progress-track{height:5px;margin:10px 0 6px;border-radius:20px;background:#2a3c4b;overflow:hidden}
+.real-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#63d9aa,#a6edc9);transition:width .3s}
+.real-progress-card small{color:#8195a4;font-size:9px}
+.wealth-progress .real-progress-track i{background:linear-gradient(90deg,#d4b36c,#f2d99c)}
+.training-progress .real-progress-track i{background:linear-gradient(90deg,#78aef4,#a8ceff)}
+.consistency-progress .real-progress-track i{background:linear-gradient(90deg,#b49ae8,#d4c4ff)}
+@media(max-width:900px){.real-progress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.home-progress-summary{min-width:0;width:100%}.real-progress-heading{align-items:flex-start;flex-direction:column;gap:4px}.real-progress-period{text-align:left}.real-progress-grid{gap:8px}.real-progress-card{padding:12px 11px}.real-progress-card>strong{font-size:20px}.real-progress-detail{font-size:9px;min-height:38px}}
 </style></head>
 <body class="cloud-locked">
 <svg width="0" height="0" style="position:absolute"><symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></symbol><symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 5h2"/></symbol><symbol id="utensils" viewBox="0 0 24 24"><path d="M4 3v7m4-7v7M4 7h4m-2 3v11M15 3v18m0-18c4 2 5 6 0 9"/></symbol><symbol id="dumbbell" viewBox="0 0 24 24"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12"/></symbol><symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol><symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 12 7 22l5-3 5 3-1.5-10M9 8l2 2 4-4"/></symbol></svg>
@@ -654,17 +683,12 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
 <aside class="sidebar">
  <div class="brand"><div class="brandmark"><div class="logo">LL</div><div><b>LIFE LEVEL</b><small>YOUR DAILY LIFE OS</small></div></div><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="true" aria-controls="mobileNav" onclick="toggleMobileMenu()" title="Expandir ou ocultar menu"><span class="menu-toggle-icon">☰</span><span class="menu-toggle-label">Ocultar menu</span></button></div>
  <div class="navwrap" id="mobileNav"><div class="navlabel">AMBIENTES</div><nav class="nav">
- <button class="active" data-page="home"><svg><use href="#home"/></svg><span class="navtxt">Meu dia</span></button>
- <button data-page="nutrition"><svg><use href="#utensils"/></svg><span class="navtxt">Nutrição</span></button>
- <button data-page="training"><svg><use href="#dumbbell"/></svg><span class="navtxt">Treinamento</span></button>
+ <button class="active" data-page="home"><svg><use href="#home"/></svg><span class="navtxt">Hoje</span></button>
+ <button data-page="nutrition"><svg><use href="#dumbbell"/></svg><span class="navtxt">Corpo</span></button>
  <button data-page="finance"><svg><use href="#wallet"/></svg><span class="navtxt">Patrimônio</span></button>
- <button data-page="goals"><svg><use href="#target"/></svg><span class="navtxt">Metas de vida</span></button>
- <button data-page="journey"><svg><use href="#calendar"/></svg><span class="navtxt">Temporadas</span></button>
- <button data-page="calendar"><svg><use href="#calendar"/></svg><span class="navtxt">Calendário</span></button>
- <button data-page="history"><svg><use href="#award"/></svg><span class="navtxt">Meu histórico</span></button>
- <button data-page="achievements"><svg><use href="#award"/></svg><span class="navtxt">Conquistas</span></button>
+ <button data-page="journey"><svg><use href="#target"/></svg><span class="navtxt">Evolução</span></button>
  </nav></div>
- <div class="sidelevel"><small>NÍVEL GERAL</small><strong id="sidelevel">01</strong><small id="sidexp">0 XP acumulados</small></div>
+ <div class="sidelevel"><small>CICLO ATUAL</small><strong>56 DIAS</strong><small>01 JAN — 25 FEV 2027</small></div>
 </aside>
 <main class="main">
 <header class="top"><div class="crumb" id="crumb">Seu espaço / Meu dia</div><div class="row" style="gap:8px"><div class="datepill" id="syncStatus">● Conectando ao Supabase…</div><button class="btn ghost" id="authButton" onclick="openAuth()">Entrar</button><div class="datepill" id="todaylabel"></div></div></header>
@@ -676,13 +700,18 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
    <h1>Hoje é o próximo passo.</h1>
    <p id="daygreeting">Acompanhe o essencial e siga com o que importa.</p>
   </div>
-  <div class="level home-level">
-   <div class="between"><span class="sub">NÍVEL GERAL</span><b id="level">01</b></div>
-   <div class="bar"><div class="fill" id="xpbar"></div></div>
-   <div class="between sub" style="margin-top:7px"><span id="xptext">0 / 500 XP</span><span id="rank">INICIANTE</span></div>
-  </div>
+  <div class="home-progress-summary">PROGRESSO CONCRETO <span>BODY · WEALTH · CONSISTÊNCIA</span></div>
  </div>
 
+ <section class="real-progress" aria-label="Painel de evolução real">
+  <div class="real-progress-heading"><div><div class="kicker">SEU PROGRESSO</div><h2>O que está mudando de verdade.</h2></div><span class="real-progress-period">ATUALIZADO PELOS SEUS REGISTROS</span></div>
+  <div class="real-progress-grid">
+   <article class="real-progress-card body-progress"><div class="real-progress-label"><span>⚖️</span> PESO</div><strong id="rpWeight">—</strong><div class="real-progress-detail" id="rpWeightDetail">Registre uma pesagem para acompanhar sua evolução.</div><div class="real-progress-track"><i id="rpWeightBar"></i></div><small id="rpWeightMeta">Meta: 90 kg</small></article>
+   <article class="real-progress-card wealth-progress"><div class="real-progress-label"><span>💰</span> PATRIMÔNIO</div><strong id="rpWealth">—</strong><div class="real-progress-detail" id="rpWealthDetail">Atualize sua carteira para acompanhar a meta.</div><div class="real-progress-track"><i id="rpWealthBar"></i></div><small id="rpWealthMeta">Meta: R$ 150 mil</small></article>
+   <article class="real-progress-card training-progress"><div class="real-progress-label"><span>🏋️</span> TREINAMENTO</div><strong id="rpTraining">—</strong><div class="real-progress-detail" id="rpTrainingDetail">Sessões registradas nos últimos 7 dias.</div><div class="real-progress-track"><i id="rpTrainingBar"></i></div><small id="rpTrainingMeta">Frequência semanal · meta 4 sessões</small></article>
+   <article class="real-progress-card consistency-progress"><div class="real-progress-label"><span>🎯</span> CONSISTÊNCIA</div><strong id="rpConsistency">—</strong><div class="real-progress-detail" id="rpConsistencyDetail">Dias em que você cumpriu pelo menos 70% do essencial.</div><div class="real-progress-track"><i id="rpConsistencyBar"></i></div><small id="rpConsistencyMeta">Últimos 7 dias</small></article>
+  </div>
+ </section>
  <div id="weeklyReviewHome"></div>
 
  <div class="home-season-card">
@@ -691,12 +720,13 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
    <div class="between home-season-top"><span class="home-season-kicker" id="homeSeasonKicker">SUA PRÓXIMA TEMPORADA</span><span class="home-season-status" id="homeSeasonStatus">PREPARANDO</span></div>
    <h2 id="homeSeasonTitle">Construindo minha melhor versão</h2>
    <p id="homeSeasonCopy">Um novo ciclo para cuidar do que importa.</p>
-   <div class="between home-season-bottom"><span id="homeSeasonDates">09 dez 2026 — 07 jan 2027</span><b id="homeSeasonProgress">30 dias de jornada</b></div>
+   <div class="between home-season-bottom"><span id="homeSeasonDates">01 jan 2027 — 25 fev 2027</span><b id="homeSeasonProgress">56 dias de jornada</b></div>
    <div class="home-season-track"><i id="homeSeasonBar"></i></div>
   </div>
   <button class="home-season-link" onclick="go('journey')" aria-label="Ver temporada completa">↗</button>
  </div>
 
+ <div class="home-focus"><div><b>Seu foco de hoje</b><small>Faça o essencial. O progresso vem da repetição, não de um dia perfeito.</small></div><span class="tag">SEM PRESSÃO</span></div>
  <div class="dayhero home-dayhero">
   <div class="between home-day-head">
    <div><div class="kicker" id="daylabel">HOJE</div><h2 id="daytitle">Seu plano de hoje</h2><p id="dayquote">Acompanhe seu progresso.</p></div>
@@ -720,10 +750,11 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
 </section>
 
 <section class="page" id="journey">
- <div class="pagehead"><div class="kicker">LIFE LEVEL · JOURNEY</div><h1>Temporadas</h1><p>Uma visão dos seus ciclos, conquistas e equilíbrio. O progresso é calculado a partir dos registros que você já faz.</p></div>
+ <div class="pagehead"><div class="kicker">EVOLUÇÃO</div><h1>Seus ciclos e metas</h1><p>Acompanhe sua temporada e consulte seus resultados quando quiser. Sem tarefas extras.</p></div>
+ <div class="quicklinks"><button class="active" onclick="go('journey')">Temporada</button><button onclick="go('goals')">Metas</button><button onclick="go('history')">Histórico</button><button onclick="go('achievements')">Conquistas</button><button onclick="go('calendar')">Calendário</button></div>
  <div class="season-life-hero">
-  <div class="between" style="align-items:flex-start"><div><div class="kicker">TEMPORADA ATUAL · 30 DIAS</div><h2 id="lifeSeasonTitle">Construindo minha melhor versão</h2><div class="sub" id="lifeSeasonDates">Temporada em andamento</div></div><span class="tag" id="lifeSeasonStatus">EM CURSO</span></div>
-  <div class="between" style="margin-top:18px"><b id="lifeSeasonDay">Dia 1 de 30</b><span class="sub" id="lifeSeasonPct">0% do ciclo</span></div>
+  <div class="between" style="align-items:flex-start"><div><div class="kicker">TEMPORADA ATUAL · 56 DIAS</div><h2 id="lifeSeasonTitle">Construindo minha melhor versão</h2><div class="sub" id="lifeSeasonDates">Temporada em andamento</div></div><span class="tag" id="lifeSeasonStatus">EM CURSO</span></div>
+  <div class="between" style="margin-top:18px"><b id="lifeSeasonDay">Dia 1 de 56</b><span class="sub" id="lifeSeasonPct">0% do ciclo</span></div>
   <div class="season-track"><i id="lifeSeasonBar"></i></div>
   <div class="season-metrics" id="lifeSeasonMetrics"></div>
   <div class="sub" style="margin-top:10px">Sem tarefas extras: refeições, treinos, pesagens e atualizações financeiras já alimentam esta temporada.</div>
@@ -744,6 +775,7 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
  </div>
 </section>
 <section class="page" id="achievements">
+ <div class="quicklinks"><button onclick="go('journey')">← Evolução</button></div>
  <div class="pagehead"><div class="kicker">ACHIEVEMENT HALL</div><h1><span style="display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#1b3933;color:#a9f0d0;font-size:23px;vertical-align:middle;margin-right:5px">🏆</span> Conquistas</h1><p>Uma coleção de marcos da sua evolução. Continue registrando sua rotina para revelar novas medalhas.</p></div>
  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px">
   <div class="card"><div class="sub">DESBLOQUEADAS</div><h1 id="achievementCount">0/0</h1></div>
@@ -752,6 +784,7 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
  <div class="card"><div class="between sectionhead"><b>Galeria de medalhas</b><span class="tag">Desbloqueio automático</span></div><div id="achievementGrid" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div></div>
 </section>
 <section class="page" id="history">
+ <div class="quicklinks"><button onclick="go('journey')">← Evolução</button></div>
  <div class="pagehead history-head">
   <div class="kicker">SEU PROGRESSO</div>
   <h1>Meu histórico</h1>
@@ -774,13 +807,15 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
  </div>
 </section>
 <section class="page" id="calendar">
+ <div class="quicklinks"><button onclick="go('home')">Hoje</button><button onclick="go('nutrition')">Corpo</button><button onclick="go('journey')">Evolução</button></div>
  <div class="pagehead"><div class="kicker">PLANEJAMENTO</div><h1>Seu calendário</h1><p>Uma visão integrada de dieta, treinos e compromissos pessoais.</p></div>
- <div class="card"><div class="between sectionhead"><button class="iconbtn" onclick="changeMonth(-1)">←</button><b id="monthtitle"></b><button class="iconbtn" onclick="changeMonth(1)">→</button></div><div class="calendar" id="calendargrid"></div><div class="footnote">LA: Lower A · UA: Upper A · ⚽ futebol · UB: Upper B · LB: Lower B · —: descanso. Medalhas indicam pontuação do dia. Selecione uma data para consultar ou organizar seu dia.</div></div>
+ <div class="card"><div class="between sectionhead"><button class="iconbtn" onclick="changeMonth(-1)">←</button><b id="monthtitle"></b><button class="iconbtn" onclick="changeMonth(1)">→</button></div><div class="calendar" id="calendargrid"></div><div class="footnote">LA: Lower A · UA: Upper A · ⚽ futebol · —: recuperação · LB: Lower B · UB: Upper B. Medalhas indicam pontuação do dia. Selecione uma data para consultar ou organizar seu dia.</div></div>
  <div class="card" style="margin-top:14px"><div class="between"><div><b id="selectedtitle">Dia selecionado</b><div class="sub">Resumo e planejamento</div></div><button class="btn ghost" onclick="go('home')">Abrir meu dia</button></div><div id="selectedsummary" style="margin-top:12px"></div></div>
 </section>
 
 <section class="page" id="nutrition">
- <div class="pagehead"><div class="kicker">NUTRITION LEVEL</div><h1>Nutrição</h1><p>Registre o que realmente comeu. Substituições fazem parte do processo — sem precisar fingir que seguiu o cardápio.</p></div>
+ <div class="pagehead"><div class="kicker">CORPO</div><h1>Seu corpo</h1><p>Nutrição e treinamento no mesmo ambiente. Registre o necessário e acompanhe sua evolução.</p></div>
+ <div class="quicklinks"><button class="active" onclick="go('nutrition')">Nutrição</button><button onclick="go('training')">Treinamento</button><button onclick="go('calendar')">Calendário</button></div>
  <div class="metricrow"><div class="metric"><small>ALVO CALÓRICO</small><strong>~2.000 kcal</strong></div><div class="metric"><small>PROTEÍNA</small><strong>180–200 g</strong></div><div class="metric"><small>REFEIÇÕES</small><strong id="nutritiondone">0/4</strong></div></div>
  <div class="grid" style="grid-template-columns:1fr .8fr">
   <div class="card"><div class="between sectionhead"><div><b>Cardápio diário</b><div class="sub" id="nutritiondate"></div></div><span class="tag">PLANO BASE</span></div><div class="sub">Descreva o que comeu e o LIFE LEVEL estima calorias e proteínas automaticamente usando uma base local de alimentos. Quanto mais detalhes de porção, melhor.</div><div class="food-estimate-note">Estimativas aproximadas; marcas, receitas, óleo e tamanho real das porções podem alterar os valores. Itens não reconhecidos serão sinalizados.</div><div class="nutrition-totals"><div class="metric"><small>CALORIAS</small><strong id="dayKcal">0</strong></div><div class="metric"><small>PROTEÍNA</small><strong id="dayProtein">0 g</strong></div><div class="metric"><small>REFEIÇÕES</small><strong id="dayMealCount">0/4</strong></div></div><div id="allmeals"></div></div>
@@ -792,21 +827,23 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
 <section class="page" id="training">
  <div class="season-banner" id="seasonBanner">
   <div class="between" style="align-items:flex-start;gap:10px">
-   <div><div class="kicker">CICLO DE TREINAMENTO · TEMPORADA 01</div><b style="font-size:18px">09 dez 2026 — 02 fev 2027</b><div class="sub" style="margin-top:5px">Validade da ficha: 8 semanas completas</div></div>
+   <div><div class="kicker">CICLO DE TREINAMENTO · TEMPORADA 01</div><b style="font-size:18px">01 jan 2027 — 25 fev 2027</b><div class="sub" style="margin-top:5px">Início oficial: 01/01/2027 · duração: 8 semanas completas</div></div>
    <span class="tag" style="white-space:nowrap">CICLO 01</span>
   </div>
   <div id="seasonStatus" style="font-weight:800;margin-top:13px;color:#a9f0d0">Preparação do ciclo</div>
   <div style="height:7px;background:#0b1a24;border-radius:9px;overflow:hidden;margin-top:8px"><div id="seasonProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#63d9aa,#f1c979);border-radius:9px"></div></div>
-  <div class="between" style="margin-top:6px"><span class="sub" id="seasonProgressText">Início em 09/12/2026</span><span class="sub">Revisão: 03/02/2027</span></div>
-  <div class="sub" style="margin-top:12px"><b>Estrutura semanal:</b> segunda Lower A · terça Upper A · quarta futebol · quinta Upper B · sexta descanso · sábado Lower B · domingo descanso.</div>
-  <div class="sub" style="margin-top:8px"><b>Progressão do ciclo:</b> semanas 1–2 adaptação e calibração de cargas; semanas 3–4 progressão gradual; semana 5 (06–12 jan) deload; semanas 6–7 nova progressão; semana 8 consolidação e avaliação.</div>
+  <div class="between" style="margin-top:6px"><span class="sub" id="seasonProgressText">Início em 01/01/2027</span><span class="sub">Revisão: 26/02/2027</span></div>
+  <div class="sub" style="margin-top:12px"><b>Estrutura semanal:</b> segunda Lower A · terça Upper A · quarta futebol · quinta Lower B · sexta Upper B · sábado cardio opcional · domingo descanso.</div>
+  <div class="sub" style="margin-top:8px"><b>Condicionamento:</b> Se estiver recuperado, faça 25–35 min de caminhada acelerada ou bicicleta no sábado, sem HIIT. Se o futebol de quarta deixar as pernas pesadas, reduza a carga ou o volume do Lower B na quinta; não force séries até a falha.</div>
+  <div class="sub" style="margin-top:8px"><b>Progressão do ciclo:</b> semanas 1–2 adaptação e calibração; semanas 3–4 progressão gradual; semana 5 (29 jan–04 fev) redução de aproximadamente 40–50% das séries; semanas 6–7 nova progressão; semana 8 consolidação e avaliação.</div>
   <div style="margin-top:12px;padding:11px 12px;border-radius:10px;background:#0d2029;border:1px solid #315448">
    <b style="font-size:12px;color:#a9f0d0">O QUE ACONTECE QUANDO A FICHA TERMINAR?</b>
-   <div class="sub" style="margin-top:5px">Em 03/02/2027 fazemos a revisão: cargas, evolução, exercícios, recuperação e aderência. A ficha atual encerra em 02/02; não vamos simplesmente repetir o ciclo. Voltamos aqui para montar a Temporada 02 com base no seu desempenho real.</div>
+   <div class="sub" style="margin-top:5px">Em 26/02/2027 fazemos a revisão: cargas, evolução, exercícios, recuperação e aderência. A ficha atual encerra em 25/02; não vamos simplesmente repetir o ciclo. Voltamos aqui para decidir se há motivo real para ajustar o treino.</div>
   </div>
  </div>
 
- <div class="pagehead"><div class="kicker">TRAINING LEVEL</div><h1>Treinamento</h1><p>Escolha a ficha do dia, execute e marque cada série. O histórico registra suas cargas.</p></div>
+ <div class="pagehead"><div class="kicker">CORPO</div><h1>Treinamento</h1><p>Escolha a ficha do dia, execute e marque cada série. O histórico registra suas cargas.</p></div>
+ <div class="quicklinks"><button onclick="go('nutrition')">Nutrição</button><button class="active" onclick="go('training')">Treinamento</button><button onclick="go('calendar')">Calendário</button></div>
  <div class="card"><div class="between sectionhead"><div><b id="traindate">Treino do dia</b><div class="sub" id="recommended">Recomendação da semana</div></div><span class="tag" id="trainstatus">NÃO INICIADO</span></div><div class="workout-summary"><div><div class="big" id="selectedWorkoutName">Treino recomendado</div><div class="desc" id="selectedWorkoutDesc">Sua ficha para hoje</div></div><div class="row"><button class="btn ghost" onclick="openWorkoutPicker()">⇄ Trocar</button><button class="btn" onclick="startWorkoutMode()">▶ Iniciar treino</button></div></div><div class="workout-actions"><button class="btn" onclick="focusExercises()">Ver exercícios ↓</button><span class="sub" id="workoutRecommendationNote" style="align-self:center">Recomendado para hoje</span></div><div class="workout-options" id="workoutOptions"><div class="between"><b style="font-size:12px">Escolha outra ficha</b><span class="sub">A recomendação fica destacada</span></div><div id="workoutchoices"></div></div></div>
  <div class="card" style="margin-top:14px"><div class="between sectionhead"><div><b id="workoutname">Treino recomendado</b><div class="sub" id="workoutdesc">Marque as séries concluídas.</div></div><span class="xpbadge" id="trainxp">+ XP por série</span></div><div id="exerciseList"></div></div>
  
@@ -824,12 +861,13 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
   <div id="insightLoadProgress"></div>
  </div>
 </div>
-<div class="card" style="margin-top:14px"><b>📈 Progressão da temporada</b><div class="sub" style="margin-top:5px">Semanas 1–2: ajuste de cargas e técnica · Semanas 3–4: progressão gradual · Semana 5: redução de volume · Semanas 6–7: nova progressão · Semana 8: consolidar e revisar.</div><div class="footnote">Trabalhe normalmente com 1–3 repetições em reserva. Quando atingir o topo da faixa de repetições em todas as séries com técnica estável, aumente a carga pelo menor incremento disponível. Não é necessário treinar até a falha.</div></div>
+<div class="card" style="margin-top:14px"><b>📈 Como executar e progredir</b><div class="sub" style="margin-top:5px">Aquecimento: 5–8 min leves e 1–3 séries de aproximação no primeiro exercício. Séries de trabalho não incluem aquecimento. Compostos: descanso de 2–3 min; isoladores: 60–90 s. Mantenha amplitude controlada e técnica estável.</div><div class="footnote">Trabalhe com 1–3 repetições em reserva. Use progressão dupla: primeiro aumente repetições dentro da faixa; quando alcançar o topo em todas as séries com boa técnica, suba a carga pelo menor incremento e recomece na parte baixa da faixa. Na semana de deload, reduza as séries pela metade e mantenha cargas confortáveis. Não precisa treinar até a falha.</div></div>
 <div class="card" style="margin-top:14px"><b>📈 Histórico de desempenho</b><div class="sub" style="margin:4px 0 10px">Últimas cargas registradas por exercício.</div><div id="traininghistory" class="tablelist"></div></div>
 </section>
 
 <section class="page" id="finance">
- <div class="pagehead"><div class="kicker">WEALTH LEVEL</div><h1>Patrimônio</h1><p>Uma visão simples do seu patrimônio, da composição da carteira e dos aportes que você realiza.</p></div>
+ <div class="pagehead"><div class="kicker">PATRIMÔNIO</div><h1>Sua vida financeira</h1><p>Acompanhe patrimônio, composição da carteira e aportes. Atualize quando houver mudança relevante — não precisa entrar aqui todo dia.</p></div>
+ <div class="quicklinks"><button class="active" onclick="go('finance')">Patrimônio</button><button onclick="go('goals')">Metas financeiras</button></div>
  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px">
   <div class="card"><div class="sub">PATRIMÔNIO ATUAL</div><h1 id="wealthtotal">—</h1><div class="sub">Soma das categorias da carteira</div></div>
   <div class="card"><div class="sub">VARIAÇÃO NO HISTÓRICO</div><h1 id="wealthchange">—</h1><div class="sub" id="wealthchangehint">Registre fechamentos para comparar</div></div>
@@ -868,22 +906,18 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
  <div class="foodnote">💡 O LIFE LEVEL acompanha indicadores macro. Para rentabilidade e detalhes de cada ativo, continue usando o Investidor10.</div>
 </section>
 <section class="page" id="goals">
+ <div class="quicklinks"><button onclick="go('journey')">← Evolução</button></div>
  <div class="pagehead"><div class="kicker">LIFE GOALS</div><h1>Metas de vida</h1><p>Acompanhe suas conquistas. Valores financeiros usam seu patrimônio total como referência, sem separar dinheiro em caixinhas.</p></div>
  <div class="card"><div class="between sectionhead"><b>Suas conquistas</b><button class="btn" onclick="addGoal()">＋ Nova meta</button></div><div id="goallist"></div></div>
 </section>
-<div class="footnote" style="text-align:center;margin-top:25px">LIFE LEVEL v7.0 · Seus dados são armazenados exclusivamente no Supabase</div>
+<div class="footnote" style="text-align:center;margin-top:25px">LIFE LEVEL v7.7 · Seus dados são armazenados exclusivamente no Supabase</div>
 </main>
 
 <nav class="mobile-dock" id="mobileDock" aria-label="Navegação principal">
  <button class="dock-item active" data-dock="home" onclick="go('home')"><svg viewBox="0 0 24 24"><use href="#home"/></svg><span>Hoje</span></button>
- <button class="dock-item" data-dock="nutrition" onclick="go('nutrition')"><svg viewBox="0 0 24 24"><use href="#utensils"/></svg><span>Nutrição</span></button>
- <button class="dock-item" data-dock="training" onclick="go('training')"><svg viewBox="0 0 24 24"><use href="#dumbbell"/></svg><span>Treino</span></button>
+ <button class="dock-item" data-dock="nutrition" onclick="go('nutrition')"><svg viewBox="0 0 24 24"><use href="#dumbbell"/></svg><span>Corpo</span></button>
  <button class="dock-item" data-dock="finance" onclick="go('finance')"><svg viewBox="0 0 24 24"><use href="#wallet"/></svg><span>Patrimônio</span></button>
- <button class="dock-item" data-dock="goals" onclick="go('goals')"><svg viewBox="0 0 24 24"><use href="#target"/></svg><span>Metas</span></button>
- <button class="dock-item" data-dock="journey" onclick="go('journey')"><svg viewBox="0 0 24 24"><use href="#calendar"/></svg><span>Temporadas</span></button>
- <button class="dock-item" data-dock="calendar" onclick="go('calendar')"><svg viewBox="0 0 24 24"><use href="#calendar"/></svg><span>Calendário</span></button>
- <button class="dock-item" data-dock="history" onclick="go('history')"><svg viewBox="0 0 24 24"><use href="#award"/></svg><span>Histórico</span></button>
- <button class="dock-item" data-dock="achievements" onclick="go('achievements')"><svg viewBox="0 0 24 24"><use href="#award"/></svg><span>Conquistas</span></button>
+ <button class="dock-item" data-dock="journey" onclick="go('journey')"><svg viewBox="0 0 24 24"><use href="#target"/></svg><span>Evolução</span></button>
 </nav>
 
 <div class="modalback show" id="authback" style="z-index:1000;background:#050b12f2">
@@ -952,7 +986,7 @@ const base={
  allocation:{fixed:0,stocks:0,fiis:0,etfs:0,cash:0,crypto:0},
  goals:[],weight:[],weightStart:null,targetWeight:90,history:[],
  contributions:[],workoutSessions:[],lifeSeasons:[
-  {id:'season-01',title:'Construindo minha melhor versão',start:'2026-12-09',days:30}
+  {id:'season-01',title:'Construindo minha melhor versão',start:'2027-01-01',days:56}
  ],waterGoal:2500
 };
 let data=structuredClone(base);
@@ -977,23 +1011,23 @@ function normalizeLifeLevelData(incoming){
   if(d&&d.water!==undefined&&!d.waterGoalSnapshot)d.waterGoalSnapshot=normalized.waterGoal;
  });
  const firstSeason=normalized.lifeSeasons.find(x=>x.id==='season-01');
- if(firstSeason){firstSeason.start='2026-12-09';firstSeason.days=30;}
- if(!firstSeason)normalized.lifeSeasons.unshift({id:'season-01',title:'Construindo minha melhor versão',start:'2026-12-09',days:30});
+ if(firstSeason){firstSeason.start='2027-01-01';firstSeason.days=56;}
+ if(!firstSeason)normalized.lifeSeasons.unshift({id:'season-01',title:'Construindo minha melhor versão',start:'2027-01-01',days:56});
  return normalized;
 }
 let selected=iso(today),viewMonth=new Date(today.getFullYear(),today.getMonth(),1),modalMode='';
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:1}),brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const meals=[{id:'breakfast',name:'Café da manhã',time:'07:00',items:'3 ovos + 2 fatias de pão integral + 1 banana',kcal:420,protein:27},{id:'lunch',name:'Almoço',time:'12:00',items:'180 g de frango ou patinho + 150 g de arroz cozido + vegetais',kcal:650,protein:58},{id:'snack',name:'Lanche',time:'16:00',items:'Whey + 150 g de iogurte + 30 g de aveia + fruta',kcal:350,protein:35},{id:'dinner',name:'Jantar',time:'19:30',items:'180 g de frango, patinho ou peixe + 100 g de arroz ou 200 g de batata + vegetais',kcal:580,protein:55}];
 const workouts={
- upperA:{name:'Upper A',desc:'Peito, costas, ombros e braços',ex:[['Supino máquina','3 × 8–12'],['Supino inclinado com halteres','3 × 8–12'],['Puxada alta neutra','3 × 8–12'],['Remada baixa','3 × 8–12'],['Elevação lateral','2 × 12–15'],['Tríceps corda','2 × 10–15'],['Rosca direta','2 × 10–15']]},
- lowerA:{name:'Lower A',desc:'Quadríceps e panturrilhas',ex:[['Leg press','3 × 8–12'],['Hack squat','3 × 8–12'],['Cadeira extensora','2 × 12–15'],['Mesa flexora','3 × 10–15'],['Panturrilha no aparelho','3 × 12–15'],['Abdominal máquina','2 × 12–15']]},
- upperB:{name:'Upper B',desc:'Costas, peito, ombros e braços',ex:[['Supino inclinado máquina','3 × 8–12'],['Remada articulada com apoio','3 × 8–12'],['Puxada alta','3 × 8–12'],['Desenvolvimento máquina','2 × 8–12'],['Crucifixo no cabo','2 × 12–15'],['Crucifixo inverso máquina','2 × 12–15'],['Rosca martelo','2 × 10–12'],['Tríceps na polia','2 × 10–15']]},
- lowerB:{name:'Lower B',desc:'Posteriores, glúteos e quadríceps',ex:[['Agachamento no Smith','3 × 8–12'],['Mesa flexora','3 × 10–15'],['Elevação pélvica máquina','3 × 8–12'],['Cadeira extensora','2 × 12–15'],['Cadeira abdutora','2 × 12–20'],['Panturrilha sentado','3 × 12–15'],['Abdominal máquina','2 × 12–15']]},
+ upperA:{name:'Upper A',desc:'Peito e costas com equilíbrio; deltoide lateral e braços',ex:[['Supino máquina','3 × 6–10'],['Supino inclinado com halteres','2 × 8–12'],['Puxada alta neutra','3 × 8–12'],['Remada baixa','3 × 8–12'],['Elevação lateral','3 × 12–20'],['Tríceps corda','2 × 10–15'],['Rosca direta','2 × 10–15']]},
+ lowerA:{name:'Lower A',desc:'Ênfase em quadríceps, adutores, panturrilhas e core',ex:[['Leg press 45°','4 × 8–12'],['Cadeira extensora','4 × 10–15'],['Cadeira adutora','2 × 12–15'],['Panturrilha no aparelho','3 × 10–15'],['Abdominal máquina','3 × 10–15']]},
+ upperB:{name:'Upper B',desc:'Segundo estímulo de peito e costas; ombros e braços',ex:[['Supino inclinado máquina','3 × 8–12'],['Crucifixo no cabo','2 × 10–15'],['Remada articulada com apoio','3 × 8–12'],['Puxada alta pronada','2 × 8–12'],['Desenvolvimento máquina','2 × 8–12'],['Crucifixo inverso máquina','2 × 12–20'],['Rosca martelo','2 × 10–15'],['Tríceps na polia','2 × 10–15']]},
+ lowerB:{name:'Lower B',desc:'Ênfase em posteriores, glúteos, panturrilhas e core',ex:[['Mesa flexora sentada','3 × 8–12'],['Levantamento terra romeno com halteres','3 × 8–12'],['Elevação pélvica na máquina','4 × 8–12'],['Cadeira abdutora','2 × 12–20'],['Panturrilha sentado','3 × 10–15'],['Abdominal máquina','3 × 10–15']]},
  rest:{name:'Recuperação',desc:'Descanso, mobilidade ou caminhada leve',ex:[]}
 };
-// Training Season 01: Monday Lower A, Tuesday Upper A, Wednesday football, Thursday Upper B, Saturday Lower B.
-const SEASON_START='2026-12-09',SEASON_END='2027-02-02',SEASON_REVIEW='2027-02-03';
-const schedule={0:'rest',1:'lowerA',2:'upperA',3:'rest',4:'upperB',5:'rest',6:'lowerB'};
+// Training Season 01: Monday Lower A, Tuesday Upper A, Wednesday football, Thursday Lower B, Friday Upper B, Saturday optional cardio, Sunday rest.
+const SEASON_START='2027-01-01',SEASON_END='2027-02-25',SEASON_REVIEW='2027-02-26';
+const schedule={0:'rest',1:'lowerA',2:'upperA',3:'rest',4:'lowerB',5:'upperB',6:'rest'};
 function rec(s){if(s<SEASON_START||s>SEASON_END)return 'rest';return schedule[new Date(s+'T12:00:00').getDay()]}
 let modeExercise=0,modeTimer=null,modeSeconds=0;
 function day(s=selected){
@@ -1261,12 +1295,13 @@ function go(id){
   }
  }
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
-document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-document.querySelectorAll('.dock-item[data-dock]').forEach(b=>b.classList.toggle('active',b.dataset.dock===id));
-const activeDock=document.querySelector('.dock-item[data-dock="'+id+'"]');
+const navGroup=(['nutrition','training'].includes(id)?'nutrition':['goals','journey','calendar','history','achievements'].includes(id)?'journey':id);
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===navGroup));
+document.querySelectorAll('.dock-item[data-dock]').forEach(b=>b.classList.toggle('active',b.dataset.dock===navGroup));
+const activeDock=document.querySelector('.dock-item[data-dock="'+navGroup+'"]');
 if(activeDock&&window.matchMedia("(max-width:850px)").matches)activeDock.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 
-$('crumb').textContent='Seu espaço / '+({home:'Meu dia',calendar:'Calendário',nutrition:'Nutrição',training:'Treinamento',finance:'Patrimônio',goals:'Metas',journey:'Temporadas',achievements:'Conquistas',history:'Meu histórico'}[id]);if(id==='calendar')renderCalendar();if(id==='achievements')renderAchievements();if(id==='history')renderHistory();window.scrollTo({top:0,behavior:'smooth'})}
+$('crumb').textContent='Seu espaço / '+({home:'Hoje',calendar:'Evolução · Calendário',nutrition:'Corpo · Nutrição',training:'Corpo · Treinamento',finance:'Patrimônio',goals:'Evolução · Metas',journey:'Evolução',achievements:'Evolução · Conquistas',history:'Evolução · Histórico'}[id]);if(id==='calendar')renderCalendar();if(id==='achievements')renderAchievements();if(id==='history')renderHistory();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function workoutFor(s){let d=day(s),key=d.workout||rec(s);return key==='rest'?null:workouts[key]}
 function completion(s){let d=day(s),mealDone=meals.filter(m=>d.meal[m.id]).length;let wk=d.workout||rec(s),setsTotal=wk==='rest'?0:workouts[wk].ex.reduce((a,e,i)=>a+Number(e[1].split(' ')[0]),0),setsDone=Object.values(d.sets).filter(Boolean).length;let waterDone=(Number(d.water)||0)>=(Number(d.waterGoalSnapshot)||Number(data.waterGoal)||2500)?1:0;let total=meals.length+setsTotal+1,done=mealDone+setsDone+waterDone;return {mealDone,setsDone,setsTotal,waterDone,total,done,pct:total?Math.round(done/total*100):0}}
@@ -1285,9 +1320,9 @@ function openWorkoutPicker(){
  $('pickerDate').textContent='Escolhendo para '+new Date(selected+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const options=[
   ['upperA','Upper A','Peito, costas, ombros e braços','💪'],
-  ['lowerA','Lower A','Quadríceps e panturrilhas','🦵'],
+  ['lowerA','Lower A','Ênfase em quadríceps','🦵'],
   ['upperB','Upper B','Costas, peito, ombros e braços','🏋️'],
-  ['lowerB','Lower B','Posteriores, glúteos e quadríceps','🦿'],
+  ['lowerB','Lower B','Ênfase em posteriores e glúteos','🦿'],
   ['rest','Recuperação','Descanso, mobilidade ou caminhada','🌿']
  ];
  $('pickerOptions').innerHTML=options.map(([id,name,desc,emoji])=>{
@@ -1523,12 +1558,45 @@ function renderHomeExperience(d,c,wk){
   $('homeSeasonStatus').textContent=waiting?'EM PREPARAÇÃO':completed?'TEMPORADA CONCLUÍDA':'EM ANDAMENTO';
   $('homeSeasonProgress').textContent=waiting?'Começa em '+Math.ceil((st-now)/86400000)+' dias':completed?len+' dias concluídos':'Dia '+dayNo+' de '+len;
   $('homeSeasonBar').style.width=Math.round(dayNo/len*100)+'%';
-  $('homeSeasonCopy').textContent=waiting?'Sua próxima temporada começa em 09/12.':completed?'Ciclo concluído. Veja seu histórico na área Temporadas.':'Acompanhe seu ciclo e seu progresso.';
+  $('homeSeasonCopy').textContent=waiting?'Sua temporada começa oficialmente em 01/01/2027.':completed?'Ciclo concluído. Veja seu histórico na área Temporadas.':'Acompanhe seu ciclo e seu progresso.';
  }
 }
-function render(){checkAchievements();let lv=Math.floor(data.xp/500)+1,pr=data.xp%500;$('level').textContent=String(lv).padStart(2,'0');$('sidelevel').textContent=String(lv).padStart(2,'0');$('sidexp').textContent=data.xp+' XP acumulados';$('xpbar').style.width=pr/500*100+'%';$('xptext').textContent=pr+' / 500 XP';$('rank').textContent=lv<3?'INICIANTE':lv<6?'EM EVOLUÇÃO':'ELITE';let d=day(selected),c=completion(selected),dt=new Date(selected+'T12:00:00');$('daylabel').textContent=dt.toLocaleDateString('pt-BR',{weekday:'long'}).toUpperCase();$('daytitle').textContent=selected===iso(today)?'Seu plano de hoje':dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});$('daypercent').textContent=c.pct+'%';$('daybar').style.width=c.pct+'%';let wk=d.workout||rec(selected),suggested=rec(selected);
+function renderRealProgress(){
+ const weights=[...(data.weight||[])].filter(x=>Number.isFinite(Number(x.value))&&Number(x.value)>0).sort((a,b)=>a.date.localeCompare(b.date));
+ const currentWeight=weights.length?Number(weights.at(-1).value):110;
+ const startWeight=Number(data.weightStart||110),targetWeight=Number(data.targetWeight||90);
+ const lost=Math.max(0,startWeight-currentWeight),weightGoal=Math.max(1,startWeight-targetWeight);
+ $('rpWeight').textContent=fmt(currentWeight)+' kg';
+ $('rpWeightDetail').textContent=weights.length?(lost>0?fmt(lost)+' kg eliminados desde o início':currentWeight>startWeight?fmt(currentWeight-startWeight)+' kg acima do peso inicial':'Peso inicial registrado; acompanhe as próximas pesagens.'):'Último peso de referência: 110 kg · registre uma pesagem.';
+ $('rpWeightBar').style.width=Math.max(0,Math.min(100,lost/weightGoal*100))+'%';
+ $('rpWeightMeta').textContent='Meta: '+fmt(targetWeight)+' kg · '+fmt(Math.max(0,currentWeight-targetWeight))+' kg restantes';
+ const allocation=data.allocation||base.allocation;const wealth=Object.values(allocation).reduce((sum,v)=>sum+Number(v||0),0);const wealthTarget=150000;
+ $('rpWealth').textContent=wealth>0?brl(wealth):'Sem atualização';
+ $('rpWealthDetail').textContent=wealth>0?fmt(Math.min(100,wealth/wealthTarget*100))+'% da meta patrimonial':'Registre sua carteira na área Patrimônio.';
+ $('rpWealthBar').style.width=Math.max(0,Math.min(100,wealth/wealthTarget*100))+'%';
+ $('rpWealthMeta').textContent=wealth>0?brl(Math.max(0,wealthTarget-wealth))+' para R$ 150 mil':'Meta: R$ 150 mil';
+ const end=new Date(iso(today)+'T12:00:00');const start=new Date(end);start.setDate(start.getDate()-6);const startISO=iso(start),endISO=iso(end);
+ const sessions=(data.workoutSessions||[]).filter(x=>x.date>=startISO&&x.date<=endISO&&Number(x.done||0)>0);
+ const sessionCount=sessions.length;
+ $('rpTraining').textContent=sessionCount+'/4';$('rpTrainingDetail').textContent=sessionCount===0?'Nenhuma sessão concluída nos últimos 7 dias.':sessionCount===1?'1 sessão concluída nos últimos 7 dias.':sessionCount+' sessões concluídas nos últimos 7 dias.';
+ $('rpTrainingBar').style.width=Math.min(100,sessionCount/4*100)+'%';
+ const history=[...(data.history||[])].filter(x=>x.date<=endISO&&Number(x.load)>0).sort((a,b)=>a.date.localeCompare(b.date));
+ let progression='Registre as cargas para comparar sua evolução.';
+ const latestByExercise={};history.forEach(x=>{const prev=latestByExercise[x.exercise];if(!prev||x.date>prev.date)latestByExercise[x.exercise]=x});
+ const improvements=Object.entries(latestByExercise).filter(([name,last])=>{const entries=history.filter(x=>x.exercise===name);return entries.length>1&&Number(last.load)>Number(entries.at(-2).load)}).length;
+ if(history.length)progression=improvements?improvements+' exercício(s) com aumento de carga no último registro.':'Cargas registradas; acompanhe a próxima sessão para medir progressão.';
+ $('rpTrainingDetail').textContent=progression;
+ let eligible=0,good=0;for(let i=0;i<7;i++){const d=new Date(end);d.setDate(end.getDate()-i);if(d>end)continue;const key=iso(d);if(key>iso(today))continue;const record=data.days?.[key];if(!record)continue;const c=completion(key);if(c.done>0){eligible++;if(c.pct>=70)good++;}}
+ const consistency=eligible?Math.round(good/eligible*100):0;
+ $('rpConsistency').textContent=eligible?consistency+'%':'—';
+ $('rpConsistencyDetail').textContent=eligible?good+' de '+eligible+' dias registrados com pelo menos 70% do essencial concluído.':'Seus dias registrados aparecerão aqui conforme você usar o app.';
+ $('rpConsistencyBar').style.width=consistency+'%';
+ $('rpConsistencyMeta').textContent=eligible?'Últimos 7 dias · '+good+'/'+eligible+' dias consistentes':'Últimos 7 dias';
+}
 
-renderNutrition();renderWeeklyReview();renderWaterTracker();renderTraining();renderFinance();renderJourney();renderHomeExperience(d,c,wk);renderGoals();renderCalendar();if(document.getElementById('achievements'))renderAchievements();if(document.getElementById('history'))renderHistory();
+function render(){checkAchievements();let lv=Math.floor(data.xp/500)+1,pr=data.xp%500;$('level').textContent=String(lv).padStart(2,'0');$('xpbar').style.width=pr/500*100+'%';$('xptext').textContent=pr+' / 500 XP';$('rank').textContent=lv<3?'INICIANTE':lv<6?'EM EVOLUÇÃO':'ELITE';let d=day(selected),c=completion(selected),dt=new Date(selected+'T12:00:00');$('daylabel').textContent=dt.toLocaleDateString('pt-BR',{weekday:'long'}).toUpperCase();$('daytitle').textContent=selected===iso(today)?'Seu plano de hoje':dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});$('daypercent').textContent=c.pct+'%';$('daybar').style.width=c.pct+'%';let wk=d.workout||rec(selected),suggested=rec(selected);
+
+renderNutrition();renderWeeklyReview();renderWaterTracker();renderTraining();renderFinance();renderJourney();renderHomeExperience(d,c,wk);renderRealProgress();renderGoals();renderCalendar();if(document.getElementById('achievements'))renderAchievements();if(document.getElementById('history'))renderHistory();
 }
 
 function nutritionEntry(s,m){
@@ -1721,7 +1789,7 @@ function updateSeasonBanner(){
  if(now<start){
   const days=Math.ceil((start-now)/86400000);
   status.textContent='⏳ Ciclo ainda não começou';
-  label.textContent='Começa em '+days+' dias · 09/12/2026';
+  label.textContent='Começa em '+days+' dias · 01/01/2027';
  }else if(now<=end){
   const week=Math.min(8,Math.floor((now-start)/604800000)+1);
   const days=Math.max(0,Math.ceil((end-now)/86400000));
@@ -1729,7 +1797,7 @@ function updateSeasonBanner(){
   label.textContent=Math.round(pct)+'% concluído · '+days+' dias restantes';
  }else{
   status.textContent='🏁 Ciclo concluído · hora da revisão';
-  label.textContent='Temporada encerrada em 02/02/2027 · revisão prevista para 03/02/2027';
+  label.textContent='Temporada encerrada em 25/02/2027 · revisão prevista para 26/02/2027';
  }
 }
 
@@ -1847,7 +1915,7 @@ function finishWorkoutMode(){
  closeWorkoutMode();save();toast('Sessão registrada · +50 XP');
 }
 function saveLoad(i,v){let d=day(selected),k=d.workout||rec(selected);if(!k||k==='rest')return;let ex=workouts[k].ex[i][0];d.loads[i]=v;if(v){let old=data.history.find(h=>h.date===selected&&h.exercise===ex);if(old)old.load=Number(v);else data.history.push({date:selected,exercise:ex,load:Number(v)});data.history=data.history.slice(-150)}if(cloudUser&&cloudSyncAllowed)scheduleCloudSave()}
-function renderCalendar(){let y=viewMonth.getFullYear(),m=viewMonth.getMonth();$('monthtitle').textContent=viewMonth.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});let first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();let names=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];let html=names.map(n=>`<div class="calhead">${n}</div>`).join('');for(let i=0;i<42;i++){let daynum,dt,other=false;if(i<start){daynum=prev-start+i+1;dt=new Date(y,m-1,daynum);other=true}else if(i>=start+days){daynum=i-start-days+1;dt=new Date(y,m+1,daynum);other=true}else{daynum=i-start+1;dt=new Date(y,m,daynum)}let s=iso(dt),c=completion(s),active=c.done>0,score=c.pct,grade=score>=80?'🏆':score>=50?'⭐':'⚡',activity=(s<SEASON_START||s>SEASON_END)?'—':(['—','LA','UA','⚽','UB','—','LB'][dt.getDay()]);html+=`<button class="calday ${s===selected?'selected':''} ${s===iso(today)?'today':''} ${other?'out':''} ${active?'scored':''}" style="${active?'--score:'+score+'%':''}" onclick="selectDate('${s}')"><span>${daynum}</span><small class="cal-score">${activity}</small>${active?`<small class="cal-score" aria-label="Pontuação ${score}%">${grade} ${score}%</small>`:''}</button>`} $('calendargrid').innerHTML=html;$('selectedtitle').textContent=new Date(selected+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});let c=completion(selected),wk=day(selected).workout||rec(selected);$('selectedsummary').innerHTML=`<div class="metricrow"><div class="metric"><small>REFEIÇÕES</small><strong>${c.mealDone}/4</strong></div><div class="metric"><small>SÉRIES</small><strong>${c.setsDone}/${c.setsTotal}</strong></div><div class="metric"><small>ÁGUA</small><strong>${((Number(day(selected).water)||0)/1000).toFixed(2).replace('.',',')} L</strong></div><div class="metric"><small>PROGRESSO</small><strong>${c.pct}%</strong></div></div><div class="sub">${new Date(selected+'T12:00:00').getDay()===3?'⚽ Futebol · sem musculação':wk==='rest'?'Recuperação':workouts[wk].name} · ${c.done} de ${c.total} tarefas concluídas</div><div class="between" style="margin-top:12px"><b>⭐ Pontuação do dia</b><strong style="color:${c.pct>=80?'#63d9aa':c.pct>=50?'#f1c979':'#ff9292'}">${c.pct}/100</strong></div><div class="bar" style="margin-top:7px"><div class="fill" style="width:${c.pct}%"></div></div>`}
+function renderCalendar(){let y=viewMonth.getFullYear(),m=viewMonth.getMonth();$('monthtitle').textContent=viewMonth.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});let first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();let names=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];let html=names.map(n=>`<div class="calhead">${n}</div>`).join('');for(let i=0;i<42;i++){let daynum,dt,other=false;if(i<start){daynum=prev-start+i+1;dt=new Date(y,m-1,daynum);other=true}else if(i>=start+days){daynum=i-start-days+1;dt=new Date(y,m+1,daynum);other=true}else{daynum=i-start+1;dt=new Date(y,m,daynum)}let s=iso(dt),c=completion(s),active=c.done>0,score=c.pct,grade=score>=80?'🏆':score>=50?'⭐':'⚡',activity=(s<SEASON_START||s>SEASON_END)?'—':(['—','LA','UA','⚽','LB','UB','—'][dt.getDay()]);html+=`<button class="calday ${s===selected?'selected':''} ${s===iso(today)?'today':''} ${other?'out':''} ${active?'scored':''}" style="${active?'--score:'+score+'%':''}" onclick="selectDate('${s}')"><span>${daynum}</span><small class="cal-score">${activity}</small>${active?`<small class="cal-score" aria-label="Pontuação ${score}%">${grade} ${score}%</small>`:''}</button>`} $('calendargrid').innerHTML=html;$('selectedtitle').textContent=new Date(selected+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});let c=completion(selected),wk=day(selected).workout||rec(selected);$('selectedsummary').innerHTML=`<div class="metricrow"><div class="metric"><small>REFEIÇÕES</small><strong>${c.mealDone}/4</strong></div><div class="metric"><small>SÉRIES</small><strong>${c.setsDone}/${c.setsTotal}</strong></div><div class="metric"><small>ÁGUA</small><strong>${((Number(day(selected).water)||0)/1000).toFixed(2).replace('.',',')} L</strong></div><div class="metric"><small>PROGRESSO</small><strong>${c.pct}%</strong></div></div><div class="sub">${new Date(selected+'T12:00:00').getDay()===3?'⚽ Futebol · sem musculação':wk==='rest'?'Recuperação':workouts[wk].name} · ${c.done} de ${c.total} tarefas concluídas</div><div class="between" style="margin-top:12px"><b>⭐ Pontuação do dia</b><strong style="color:${c.pct>=80?'#63d9aa':c.pct>=50?'#f1c979':'#ff9292'}">${c.pct}/100</strong></div><div class="bar" style="margin-top:7px"><div class="fill" style="width:${c.pct}%"></div></div>`}
 function selectDate(s){selected=s;render();go('home')}
 function changeMonth(n){viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+n,1);renderCalendar()}
 
