@@ -412,9 +412,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 
 
+/* Mobile modal hardening v86: keep actions visible while long forms scroll */
+@media(max-width:850px){
+ .modalback{z-index:120!important;align-items:flex-end!important;padding:0!important;}
+ .modalback>.modal{
+  display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;
+  max-height:calc(100dvh - env(safe-area-inset-top) - 8px)!important;
+  height:auto!important;min-height:0!important;overflow:hidden!important;
+  padding:18px 18px calc(12px + env(safe-area-inset-bottom))!important;
+  border-radius:20px 20px 0 0!important;
+ }
+ .modalback>.modal>h3{flex:0 0 auto;margin:0 0 8px!important;padding-bottom:4px}
+ .modalback>.modal>#modalbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 2px 10px 0}
+ .modalback>.modal>.actions{flex:0 0 auto;position:relative;z-index:2;margin:8px -2px 0!important;padding:12px 2px 4px;background:#142231;border-top:1px solid #30465a}
+ .modalback>.modal>.actions .btn{min-height:42px;padding:10px 16px;font-size:12px}
+}
+
 /* LIFE LEVEL mobile-native layout: dedicated bottom navigation, no cramped desktop sidebar */
 .mobile-dock{display:none}
 @media(max-width:850px){
+ /* Keep the modal above the fixed mobile navigation while registering data. */
+ .modalback{z-index:60}
  html,body{min-height:100%;overscroll-behavior-x:none} body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  .shell{display:block;min-height:100vh}.sidebar{display:none!important}
  .main{width:100%;max-width:none;margin:0;padding:13px 14px calc(35px + env(safe-area-inset-bottom))}
@@ -983,7 +1002,7 @@ body.cloud-locked #authback .modal{width:min(420px,100%)!important;max-height:ca
  <div class="pagehead"><div class="kicker">LIFE GOALS</div><h1>Metas de vida</h1><p>Acompanhe suas conquistas. Valores financeiros usam seu patrimônio total como referência, sem separar dinheiro em caixinhas.</p></div>
  <div class="card"><div class="between sectionhead"><b>Suas conquistas</b><button class="btn" onclick="addGoal()">＋ Nova meta</button></div><div id="goallist"></div></div>
 </section>
-<div class="footnote" style="text-align:center;margin-top:25px">LIFE LEVEL v8.4 · Seus dados são armazenados exclusivamente no Supabase</div>
+<div class="footnote" style="text-align:center;margin-top:25px">LIFE LEVEL v8.6 · Seus dados são armazenados exclusivamente no Supabase</div>
 </main>
 
 <nav class="mobile-dock" id="mobileDock" aria-label="Navegação principal">
@@ -2458,7 +2477,8 @@ function renderAllocation(){
  const labels=[['fixed','Renda fixa'],['stocks','Ações'],['fiis','FIIs'],['etfs','ETFs / Exterior'],['cash','Caixa e contas'],['crypto','Criptomoedas']];
  const total=labels.reduce((s,[k])=>s+Number(a[k]||0),0)||1;
  $('allocationchart').innerHTML='<div style="height:13px;display:flex;border-radius:20px;overflow:hidden;background:#26394b">'+labels.map(([k])=>`<span style="width:${(Number(a[k]||0)/total*100)}%;background:${({fixed:'#63d9aa',stocks:'#84b5ff',fiis:'#c2a5ff',etfs:'#f1c979',cash:'#6dc7d1',crypto:'#ff9292'})[k]}"></span>`).join('')+'</div>';
- $('allocationlist').innerHTML=labels.map(([k,n])=>`<div class="historyrow"><span>${n} · ${(Number(a[k]||0)/total*100).toFixed(1).replace('.',',')}%</span><b>${brl(a[k]||0)}</b></div>`).join('');
+ const allocationColors={fixed:'#63d9aa',stocks:'#84b5ff',fiis:'#c2a5ff',etfs:'#f1c979',cash:'#6dc7d1',crypto:'#ff9292'};
+ $('allocationlist').innerHTML=labels.map(([k,n])=>`<div class="historyrow"><span style="display:flex;align-items:center;gap:8px"><i aria-hidden="true" style="display:inline-block;width:9px;height:9px;min-width:9px;border-radius:3px;background:${allocationColors[k]}"></i><span>${n} · ${(Number(a[k]||0)/total*100).toFixed(1).replace('.',',')}%</span></span><b>${brl(a[k]||0)}</b></div>`).join('');
 }
 
 function recordWealthSnapshot(){
